@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 音樂指令產生器 v33 | Joan Miró 網路安全色護眼版</title>
+  <title>AI 音樂app指令產生器 v34 | 智慧創作流程 · Joan Miró 網路安全色護眼版</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <style>
@@ -1405,7 +1405,7 @@
       <span class="brand-dot"></span>
       <div>
         <div class="brand-title-line">
-          <span>AI 音樂指令產生器</span>
+          <span>AI 音樂app指令產生器 v34</span>
         </div>
       </div>
     </div>
@@ -1540,7 +1540,7 @@
 <div class="modal-backdrop" id="guideModal" onclick="if(event.target===this) closeGuideModal()">
   <div class="modal-box">
     <div class="modal-header">
-      <h3 style="font-size:18px;">📖 AI 音樂指令產生器｜完整使用指南與萬用指令庫</h3>
+      <h3 style="font-size:18px;">📖 AI 音樂app指令產生器｜完整使用指南與萬用指令庫</h3>
       <button class="btn-secondary" onclick="closeGuideModal()">✕ 關閉</button>
     </div>
 
@@ -2806,7 +2806,7 @@
    - 列出精確時間軸（0:00 - X:XX）、曲式段落名稱、動態力度標記（pp → ff）、配器密度星等與情感功能。
 
 5. 標準化 JSON 音樂元素輸出（Schema v3.0）：
-   - 最後請將上述所有分析結果，嚴格封裝成一段可直接匯入「AI 音樂指令產生器」的 JSON 程式碼（包含 songTitle、sourceReference、genreSystem、musicTheory、orchestrationAndVocals、structureAndLyrics 欄位），並保留原曲的歌詞格律或段落結構供我進行同風格二創。`;
+   - 最後請將上述所有分析結果，嚴格封裝成一段可直接匯入「AI 音樂app指令產生器」的 JSON 程式碼（包含 songTitle、sourceReference、genreSystem、musicTheory、orchestrationAndVocals、structureAndLyrics 欄位），並保留原曲的歌詞格律或段落結構供我進行同風格二創。`;
 
   const GENRE_FOCUS_ADDONS = {
     mandopop: "【華語流行經典加分聚焦】請特別分析中文四聲語調與旋律音高的貼合度、副歌高音跳進的戲劇張力，以及歌詞的對仗排比格律。",
@@ -2876,6 +2876,7 @@
     disabledFormParts: []
   };
 
+  const initialStateV34 = JSON.parse(JSON.stringify(state));
   let uploadedAudio = {
     file: null,
     fileName: "",
@@ -2944,7 +2945,7 @@
     if (tab === "manual") {
       body.innerHTML = `
         <div class="info-card" style="margin-bottom:14px; border:1.5px solid var(--miro-blue);">
-          <h4>📘 AI 音樂指令產生器｜完整操作手冊（快速上手與全功能指南）</h4>
+          <h4>📘 AI 音樂app指令產生器｜完整操作手冊（快速上手與全功能指南）</h4>
           <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:0;">
             本工作站專為 <strong>AI 音樂創作</strong>設計，支援<strong>電腦版與手機版</strong>瀏覽器操作，提供「<strong>暖沙畫布</strong>」與「<strong>星夜米羅</strong>」雙主題切換，並內建<strong>四大音樂領域（華語流行經典、韓國 K-Pop、美國流行音樂、古典交響與室內樂）</strong>共 80 種經典編曲子流派與 640 組靈感關鍵詞。
           </p>
@@ -3043,32 +3044,8 @@
           </ol>
         </div>
 
-        <div class="info-card" style="margin-bottom:14px; border:1.5px solid var(--miro-yellow);">
-          <h4>📱 三、手機介面操作說明（iPhone / Android 行動版專屬設計）</h4>
-          <p style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;">
-            當使用手機直式瀏覽（螢幕寬度 &le; 1024px）開啟本網站時，介面會自動切換為單欄觸控版面，操作重點如下：
-          </p>
-          <ol class="guide-step-list" style="margin-bottom:0;">
-            <li>
-              <strong>頂部功能列與模式切換</strong>：手機螢幕較窄時，頂部「使用指南 / 指令庫」、「主題切換（暖沙畫布／星夜米羅）」、「JSON 匯入匯出」與四大創作模式頁籤會自動換行排列，直接點按即可切換。
-            </li>
-            <li>
-              <strong>步驟圓點快速跳轉與上下頁導覽</strong>：畫面上方的 <code>1</code>～<code>5</code> 步驟導覽列與每頁底部的「<strong>&larr; 上一步</strong>／<strong>下一步 &rarr;</strong>」按鈕皆已加大觸控熱區，單手拇指即可輕鬆切換各步驟，無須頻繁上下捲動。
-            </li>
-            <li>
-              <strong>專屬「黑字白底」底部彈出選單（Bottom Sheet）</strong>：手機版點選「經典編曲子流派」、「拍號與基礎律動」、「人聲聲線預設」等下拉選單時，會從螢幕下方彈出高對比<strong>純白底黑字大字體選單</strong>（即使手機開啟深色模式也不會看不清楚），點選項目後即自動套用並收合；也可直接點選選單右上角「✕ 關閉」或點擊上方半透明遮罩退出。
-            </li>
-            <li>
-              <strong>橫向滑動頁籤與指令庫</strong>：在「使用指南 / 指令庫」視窗頂部的 4 個分頁標籤（<code>1. 操作手冊</code> ～ <code>4. 多人共用與功能權限一覽</code>）若超出螢幕寬度，可<strong>左右滑動</strong>切換分頁。
-            </li>
-            <li>
-              <strong>步驟 5 手機直傳 Suno 技巧</strong>：在步驟 5 的「🚀 Suno Custom 模式直傳專區」分別點擊「<strong>一鍵複製歌名</strong>」、「<strong>一鍵複製 Style 標籤</strong>」與「<strong>一鍵複製歌詞／結構</strong>」，系統會跳出已複製提示，直接切換至手機版 Suno 網頁貼上即可生成音樂。
-            </li>
-          </ol>
-        </div>
-
         <div class="info-card" style="margin-bottom:0;">
-          <h4>💡 四、實用小技巧</h4>
+          <h4>💡 三、實用小技巧</h4>
           <ul style="margin:0; padding-left:20px; font-size:13.5px; line-height:1.7; color:var(--text-secondary);">
             <li><strong>右上角主題切換</strong>：可在「🎨 暖沙畫布（日間明亮護眼）」與「🌌 星夜米羅（深色高對比）」之間隨時切換，所有下拉選單均維持清晰<strong>黑字白底</strong>。</li>
             <li><strong>JSON 專案備份與分享</strong>：在步驟 5 點擊「⬇️ 下載 .json」可保存完整 28 項音樂元素設定檔；日後隨時從右上角「🧬 音樂元素庫 / JSON 匯入匯出」貼回即可還原全部參數。</li>
@@ -3216,6 +3193,7 @@
   // 5. MODE & STEP NAVIGATION
   // =========================================================================
   function setMode(mode) {
+    if(state.mode && state.mode.split("_")[0]!==mode.split("_")[0]) {delete state.finalStyle;delete state.finalLyrics;}
     state.mode = mode;
     document.querySelectorAll(".mode-tab").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.mode === mode);
@@ -3530,6 +3508,7 @@
     loadGenrePreset(sys.id, false, preset.id);
     state.sourceLabel = `${preset.label.split("（")[0]}（提取自：${uploadedAudio.fileName.slice(0, 18)}）`;
     state.bpm = m.bpm;
+    state.analysisOrigin="離線：BPM 為估算，其餘音樂元素為範本推估";
     state.reverbLevel = Math.min(92, Math.max(30, Math.round(Number(m.dynamicRangeDb) * 5)));
 
     // Refine instrumentation when Vivaldi / Four Seasons / Baroque strings detected
@@ -3556,6 +3535,7 @@
   }
 
   async function runGeminiDeepAnalysis() {
+    if(!confirm("此功能會將參考音檔與分析指令傳送至 Google Gemini API，可能產生費用。繼續？"))return;
     if (!uploadedAudio.file) {
       showToast("⚠️ 請先上傳一個音檔！");
       return;
@@ -3712,9 +3692,10 @@
         if (sl.climaxDesign) state.climaxDesign = sl.climaxDesign;
         if (sl.lyricPattern) state.lyricPattern = sl.lyricPattern;
         if (sl.rhymeAndProsody) state.rhymeAndProsody = sl.rhymeAndProsody;
-        if (sl.newStyleMatchedLyrics) state.generatedLyrics = sl.newStyleMatchedLyrics;
+        if (sl.newStyleMatchedLyrics && !state.lyricsLocked) state.generatedLyrics = sl.newStyleMatchedLyrics;
       }
 
+      state.analysisOrigin="Gemini AI 推論，非精確量測";
       uploadedAudio.geminiAppliedKeywords = state.selectedKeywords.join("、");
       uploadedAudio.lastAppliedReport = [];
       rebuildAppliedReport();
@@ -3826,7 +3807,6 @@
     state.themeCategory = firstCategory;
     state.selectedKeywords = sys.themeCategories[firstCategory].slice(0, 3);
     state.themeDropdownWord = sys.themeCategories[firstCategory][0] || "";
-    state.songTitle = sys.defaultTitle;
     loadGenrePreset(sysId, false, sys.presets[0].id);
     showToast(`已切換至「${sys.name}」音樂元素體系`);
   }
@@ -3839,6 +3819,7 @@
       : sys.presets[0];
 
     state.presetId = preset.id;
+    state.analysisOrigin="曲風範本（非音檔量測）";
     state.sourceLabel = preset.label.split("（")[0];
     if (preset.eraAesthetics) state.eraAesthetics = preset.eraAesthetics;
     state.bpm = preset.bpm;
@@ -3867,15 +3848,13 @@
     state.mixingStyle = preset.mixingStyle;
     if (preset.stereoImaging) state.stereoImaging = preset.stereoImaging;
     if (preset.dynamicContrast) state.dynamicContrast = preset.dynamicContrast;
-    state.formStructure = [...preset.formStructure];
-    state.disabledFormParts = [];
+    if (!state.lyricsLocked) { state.formStructure = [...preset.formStructure]; state.disabledFormParts = []; }
     if (preset.sectionTimeline) state.sectionTimeline = preset.sectionTimeline;
     if (preset.hookAndMotif) state.hookAndMotif = preset.hookAndMotif;
     if (preset.climaxDesign) state.climaxDesign = preset.climaxDesign;
     state.lyricPattern = preset.lyricPattern;
     if (preset.rhymeAndProsody) state.rhymeAndProsody = preset.rhymeAndProsody;
-    state.generatedLyrics = preset.sampleSeedLyrics;
-    state.lyricsManuallyEdited = false;
+    if (!state.generatedLyrics && !state.lyricsLocked) { state.generatedLyrics = preset.sampleSeedLyrics; state.lyricsManuallyEdited = false; }
 
     if (!sys.themeCategories[state.themeCategory]) {
       const firstCat = Object.keys(sys.themeCategories)[0];
@@ -3892,6 +3871,7 @@
   }
 
   function triggerOneClickInspiration() {
+    if(state.lyricsLocked){showToast("歌詞已鎖定，請先解除鎖定");return;}
     const sys = currentSystem();
     const titles = sys.titlePool;
     state.songTitle = titles[Math.floor(Math.random() * titles.length)];
@@ -3912,6 +3892,7 @@
   // 8. STYLE-MATCHED LYRIC GENERATOR (4 LANGUAGES / STYLES)
   // =========================================================================
   function generateStyleMatchedLyrics(notify = true) {
+    if(state.lyricsLocked){showToast("歌詞已鎖定，請先解除鎖定");return;}
     const sysId = state.systemId;
     const title = state.songTitle || currentSystem().defaultTitle;
     const kw = state.selectedKeywords.length ? state.selectedKeywords : ["夜色", "微光", "記憶"];
@@ -4128,6 +4109,7 @@
       return;
     }
     const normalizedUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : "https://" + rawUrl;
+    if(!confirm("網址將傳送至 Jina Reader 或 AllOrigins 外部服務。請勿使用私人或含權杖的連結。繼續？"))return;
     articleSource.isExtracting = true;
     articleSource.sourceName = normalizedUrl;
     articleSource.pdfBase64 = null;
@@ -4259,7 +4241,7 @@
       return `${tag}\n${v1}\n${v2}\n${v3}`;
     });
 
-    state.generatedLyrics = lyricsBlocks.join("\n\n");
+    if (!state.lyricsLocked) state.generatedLyrics = lyricsBlocks.join("\n\n");
     state.lyricsManuallyEdited = true;
     state.formOrderModified = false;
     articleSource.lastSummary = `【離線提煉】已從「${articleSource.sourceName || "貼上文案"}」萃取關鍵詞（${state.selectedKeywords.join("、")}），並依 ${parts.length} 個曲式段落編排為歌詞。`;
@@ -4275,6 +4257,7 @@
   }
 
   async function generateLyricsFromArticle() {
+    if(state.lyricsLocked){showToast("歌詞已鎖定，請先解除鎖定");return;}
     const hasText = (articleSource.rawText || "").trim().length > 0;
     const hasPdf = Boolean(articleSource.pdfBase64);
     if (!hasText && !hasPdf) {
@@ -4288,6 +4271,7 @@
       return;
     }
 
+    if(!confirm("文章或 PDF 將傳送至 Google Gemini API，可能產生費用。繼續？"))return;
     articleSource.isGenerating = true;
     renderPanel();
 
@@ -4364,10 +4348,11 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
       }
       if (Array.isArray(parsed.extractedKeywords) && parsed.extractedKeywords.length) {
         state.selectedKeywords = parsed.extractedKeywords;
-        uploadedAudio.geminiAppliedKeywords = state.selectedKeywords.join("、");
+        state.analysisOrigin="Gemini AI 推論，非精確量測";
+      uploadedAudio.geminiAppliedKeywords = state.selectedKeywords.join("、");
       }
       if (parsed.adaptedLyrics) {
-        state.generatedLyrics = parsed.adaptedLyrics;
+        if (!state.lyricsLocked) state.generatedLyrics = parsed.adaptedLyrics;
         state.lyricsManuallyEdited = true;
         state.formOrderModified = false;
       }
@@ -5184,7 +5169,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
             <div class="panel-subtitle">繼承「${sys.name}」的節奏微時間感、情緒張力曲線、和弦級數與旋律跳進輪廓。</div>
           </div>
 
-          ${renderStep1RecapCard(sys)}
+          <details class="v34-recap"><summary>展開前面步驟摘要</summary>${renderStep1RecapCard(sys)}</details>
           ${renderGlobalAppliedBanner()}
           <div class="two-col section-block">
             <div class="info-card">
@@ -5336,7 +5321,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
               : '專注於純音樂的核心主奏樂器、演奏技法、副旋律對位、織體密度與音樂廳聲場。'}</div>
           </div>
 
-          ${renderStep1And2RecapCard(sys)}
+          <details class="v34-recap"><summary>展開前面步驟摘要</summary>${renderStep1And2RecapCard(sys)}</details>
           ${renderGlobalAppliedBanner()}
           ${isLyricMode() ? `
             <div class="section-block info-card">
@@ -5507,7 +5492,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
               : '完整呈現純演奏曲的段落時間軸、主題動機（Motif）發展與最高潮管弦／電子引爆設計。'}</div>
           </div>
 
-          ${renderStep123RecapCard(sys)}
+          <details class="v34-recap"><summary>展開前面步驟摘要</summary>${renderStep123RecapCard(sys)}</details>
           ${renderGlobalAppliedBanner()}
           <div class="section-block info-card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
@@ -5606,7 +5591,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
                 </div>
               ` : ''}
               <textarea class="textarea-input" style="min-height:260px; font-size:14.5px;"
-                        oninput="state.generatedLyrics=this.value; state.lyricsManuallyEdited=true;">${escapeHtml(state.generatedLyrics)}</textarea>
+                        oninput="delete state.finalLyrics; state.generatedLyrics=this.value; state.lyricsManuallyEdited=true;">${escapeHtml(state.generatedLyrics)}</textarea>
             </div>
           ` : `
             <div class="section-block info-card">
@@ -5631,7 +5616,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
             <div class="panel-subtitle">全部 28 項深度音樂元素已完成融合！您可直接複製 AI 音樂生成提示詞（Suno / Udio），或下載完整 JSON 元素檔。</div>
           </div>
 
-          ${renderStep1234RecapCard(sys)}
+          <details class="v34-recap"><summary>展開前面步驟摘要</summary>${renderStep1234RecapCard(sys)}</details>
           ${renderGlobalAppliedBanner()}
           ${renderOptionAiBadge([0, 1, 4, 5, 26, 27])}
 
@@ -5928,8 +5913,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
     state.formOrderModified = true;
     const sys = currentSystem();
     const preset = sys.presets.find(p => p.id === state.presetId) || sys.presets[0];
-    state.formStructure = [...preset.formStructure];
-    state.disabledFormParts = [];
+    if (!state.lyricsLocked) { state.formStructure = [...preset.formStructure]; state.disabledFormParts = []; }
     if (uploadedAudio.lastAppliedReport) rebuildAppliedReport();
     renderPanel();
     showToast(`↺ 已還原「${sys.name}」預設曲式結構`);
@@ -6196,6 +6180,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
   }
 
   function setSunoStyleMode(mode) {
+    delete state.finalStyle;
     state.sunoStyleMode = mode;
     renderPanel();
   }
@@ -6210,10 +6195,11 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
   }
 
   function buildSunoCleanLyricsOrStructure() {
+    if(typeof state.finalLyrics === "string") return state.finalLyrics;
     const sectionTagMap = [
       [/前奏|Intro/i, "[Intro]"],
-      [/主歌\s*A|Verse\s*1|主歌/i, "[Verse 1]"],
       [/主歌\s*B|Verse\s*2/i, "[Verse 2]"],
+      [/主歌\s*A|Verse\s*1|主歌/i, "[Verse 1]"],
       [/導歌|Pre-Chorus/i, "[Pre-Chorus]"],
       [/副歌|Chorus/i, "[Chorus]"],
       [/間奏|Interlude|Solo/i, "[Instrumental Interlude]"],
@@ -6363,6 +6349,8 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
   function buildExportJson() {
     return {
       schemaVersion: "3.0-FullSpectrum-MusicElements",
+      workspaceV34: JSON.parse(JSON.stringify(state)),
+      finalSuno: {title:state.songTitle,style:buildSunoCleanStyleTags(),lyrics:buildSunoCleanLyricsOrStructure()},
       songTitle: state.songTitle,
       sourceReference: state.sourceLabel,
       eraAndAesthetics: state.eraAesthetics,
@@ -6470,7 +6458,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
         if (ov.stereoImaging) state.stereoImaging = ov.stereoImaging;
         if (ov.dynamicContrast) state.dynamicContrast = ov.dynamicContrast;
         if (typeof ov.isInstrumental === "boolean") {
-          state.mode = ov.isInstrumental ? "inst_adv" : "lyric_adv";
+          state.mode = (ov.isInstrumental ? "inst_" : "lyric_") + (isAdvMode()?"adv":"basic");
         }
       }
       if (parsed.structureAndLyrics) {
@@ -6483,9 +6471,11 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
         if (sl.climaxDesign) state.climaxDesign = sl.climaxDesign;
         if (sl.lyricPattern) state.lyricPattern = sl.lyricPattern;
         if (sl.rhymeAndProsody) state.rhymeAndProsody = sl.rhymeAndProsody;
-        if (sl.lyrics) state.generatedLyrics = sl.lyrics;
-        if (sl.newStyleMatchedLyrics) state.generatedLyrics = sl.newStyleMatchedLyrics;
+        if (typeof sl.lyrics === "string" && !state.lyricsLocked) {state.generatedLyrics = sl.lyrics;delete state.finalLyrics;}
+        if (sl.newStyleMatchedLyrics && !state.lyricsLocked) state.generatedLyrics = sl.newStyleMatchedLyrics;
       }
+      if (["lyric_basic","lyric_adv","inst_basic","inst_adv"].includes(parsed.mode)) state.mode=parsed.mode;
+      if(parsed.genreSystem && typeof parsed.genreSystem.presetId==="string") state.presetId=parsed.genreSystem.presetId;
       closeJsonModal();
       setMode(state.mode);
       drawWaveformCanvas();
@@ -7171,5 +7161,252 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
   })();
 </script>
 
+<style>
+  .step-nav-btn.visited:not(.active)::after{content:" ✓";color:var(--miro-green);font-weight:800}
+  #flowBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:80;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--bg-panel);border:2px solid var(--border-subtle);border-radius:var(--radius-pill);box-shadow:var(--shadow-miro)}
+  #flowBar .fb-step{font-size:12.5px;font-weight:800;color:var(--text-primary);min-width:84px;text-align:center}
+  #flowBar button:disabled{opacity:.4;cursor:not-allowed}
+  @media (max-width:640px){#flowBar{display:none}}
+</style>
+<script>
+(function flowImprovements(){
+  var KEY="music_ws_v34_autosave", visited={1:true}, timer=null, resetting=false;
+  function safe(fn){try{return fn()}catch(e){}}
+  function markVisited(){
+    visited[state.step]=true;
+    document.querySelectorAll(".step-nav-btn").forEach(function(b){b.classList.toggle("visited",!!visited[b.dataset.step])});
+  }
+  function save(){
+    if(resetting)return;
+    safe(function(){localStorage.setItem(KEY,JSON.stringify({state:state,step:state.step,visited:visited,t:Date.now()}))});
+  }
+  function queueSave(){clearTimeout(timer);timer=setTimeout(save,500)}
+  // 1. Restore previous progress
+  safe(function(){
+    var raw=localStorage.getItem(KEY); if(!raw) return;
+    var d=JSON.parse(raw); if(!d||!d.state) return;
+    Object.assign(state,d.state); visited=d.visited||visited;
+    setMode(state.mode); goStep(d.step||1); updateSummaryBox();
+    showToast("♻️ 已還原上次進度（"+new Date(d.t).toLocaleString()+"），可用右上「🆕 新作品」重新開始");
+  });
+  // 2. Wrap goStep: track visited steps, refresh flow bar, save
+  var _go=window.goStep;
+  window.goStep=function(n){_go(n);markVisited();renderFlowBar();queueSave()};
+  // 3. Sticky flow bar (desktop)
+  var bar=document.createElement("div"); bar.id="flowBar";
+  bar.innerHTML='<button class="btn-secondary" id="fbPrev">← 上一步</button><span class="fb-step" id="fbStep"></span><button class="btn-secondary" id="fbCopy" title="隨時複製目前 Style 提示詞">📋 複製 Style</button><button class="btn-primary" id="fbNext">下一步 →</button>';
+  document.body.appendChild(bar);
+  var names=["","構想與曲風","節奏與和聲","人聲樂器","結構詞曲","輸出"];
+  function renderFlowBar(){
+    document.getElementById("fbStep").textContent="步驟 "+state.step+"/5 · "+names[state.step];
+    document.getElementById("fbPrev").disabled=state.step<=1;
+    var nx=document.getElementById("fbNext"); nx.textContent=state.step>=5?"⬇ 下載 JSON":"下一步 →";
+  }
+  document.getElementById("fbPrev").onclick=function(){goStep(state.step-1)};
+  document.getElementById("fbNext").onclick=function(){state.step>=5?downloadJsonFile():goStep(state.step+1)};
+  document.getElementById("fbCopy").onclick=function(){quickCopyStylePrompt()};
+  // 4. Keyboard shortcuts: Alt+←/→ to move between steps
+  document.addEventListener("keydown",function(e){
+    if(!e.altKey) return;
+    if(e.key==="ArrowRight"){e.preventDefault();goStep(state.step+1)}
+    else if(e.key==="ArrowLeft"){e.preventDefault();goStep(state.step-1)}
+  });
+  // 5. Autosave on any edit
+  ["input","change","click"].forEach(function(t){document.addEventListener(t,queueSave,true)});
+  window.addEventListener("beforeunload",save);
+  // 6. New-project button
+  var box=document.getElementById("utilityActions");
+  if(box){
+    var nb=document.createElement("button"); nb.className="btn-secondary"; nb.textContent="🆕 新作品";
+    nb.title="清除自動儲存並回到預設範例";
+    nb.onclick=function(){if(confirm("確定清除目前進度並重新開始？")){resetting=true;window.v34Resetting=true;clearTimeout(timer);safe(function(){localStorage.removeItem(KEY)});location.reload()}};
+    box.insertBefore(nb,box.firstChild);
+  }
+  markVisited(); renderFlowBar();
+})();
+</script>
+<script>
+(function step5Enhance(){
+  var LIM={sunoCleanTitleBox:80,sunoCleanStyleBox:1000,sunoCleanLyricsBox:3000};
+  function copyOut(t){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){showToast("📋 已複製到剪貼簿")},function(){fallbackCopyText(t,"內容")});
+    } else fallbackCopyText(t,"內容");
+  }
+  window.copyText=function(id){var el=document.getElementById(id); if(el) copyOut(el.textContent)};
+  window.quickCopyStylePrompt=function(){copyOut(buildSunoCleanStyleTags())};
+  window.downloadJsonFile=function(){
+    var txt=JSON.stringify(buildExportJson(),null,2);
+    var name=((state.songTitle||"music-dna")+"-"+state.systemId).replace(/[\\\/:*?"<>|]+/g,"_")+".json";
+    try{
+      var u=URL.createObjectURL(new Blob([txt],{type:"application/json"}));
+      var a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){URL.revokeObjectURL(u)},3000);
+      showToast("⬇️ 已嘗試下載 JSON；若未開始下載，請改用「複製 JSON」");
+    }catch(e){copyOut(txt); showToast("⚠️ 無法下載，已改為複製 JSON")}
+  };
+  function paint(el,c){
+    var n=el.textContent.length, m=LIM[el.id];
+    c.textContent=n+" / "+m+" 字元"+(n>m?"　⚠️ 超過建議上限，Suno 可能截斷":"");
+    c.style.color=n>m?"var(--miro-red)":"var(--text-muted)";
+  }
+  function enhance(){
+    var p=document.getElementById("panelContent"); if(!p||state.step!==5) return;
+    var card=[].slice.call(p.querySelectorAll(".info-card")).filter(function(c){var h=c.querySelector("h4");return h&&h.textContent.indexOf("Suno Custom")>-1})[0];
+    var head=p.querySelector(".panel-header");
+    if(card&&head&&head.nextElementSibling!==card) head.insertAdjacentElement("afterend",card);
+    Object.keys(LIM).forEach(function(id){
+      var el=document.getElementById(id); if(!el||el.dataset.enh) return;
+      el.dataset.enh="1"; el.contentEditable="true";
+      el.title="可直接修改，複製時會帶出修改後內容（自動保存）";
+      var c=document.createElement("div"); c.style.cssText="font-size:11.5px;margin-bottom:4px;text-align:right";
+      el.insertAdjacentElement("beforebegin",c); paint(el,c);
+      el.addEventListener("input",function(){if(id==="sunoCleanTitleBox")state.songTitle=el.textContent;else if(id==="sunoCleanStyleBox")state.finalStyle=el.textContent;else {state.finalLyrics=el.textContent;if(isLyricMode()){state.generatedLyrics=el.textContent;state.lyricsManuallyEdited=true;}} paint(el,c);updateSummaryBox()});
+    });
+    p.querySelectorAll("h4").forEach(function(h){
+      if(h.textContent.indexOf("Style of Music 提示詞")>-1) h.textContent="📝 詳細版風格描述（存檔／其他工具用，非 Suno 欄位）";
+    });
+    var dl=p.querySelector('button[onclick="downloadJsonFile()"]');
+    if(dl&&!dl.dataset.enh){
+      dl.dataset.enh="1";
+      var cb=document.createElement("button"); cb.className="btn-secondary"; cb.textContent="📋 複製 JSON"; cb.style.marginRight="6px";
+      cb.onclick=function(){copyOut(JSON.stringify(buildExportJson(),null,2))};
+      dl.insertAdjacentElement("beforebegin",cb);
+    }
+  }
+  var _rp=window.renderPanel;
+  window.renderPanel=function(){_rp(); enhance()};
+  enhance();
+})();
+</script>
+<script>
+(function snapshotEnhance(){
+  var _u=window.updateSummaryBox;
+  var STEP_OF={"sum-system":1,"sum-source":1,"sum-title":1,"sum-kw":1,"sum-tempo":2,"sum-key":2,"sum-mood":2,"sum-vocal":3,"sum-form":4};
+  var EXTRA=[["sum-mood","情緒氛圍"],["sum-kw","靈感關鍵詞"],["sum-form","曲式段落"],["sum-progress","步驟進度"]];
+  function build(){
+    var box=document.getElementById("dnaSummaryBox"); if(!box||document.getElementById("sum-mood")) return;
+    var q=box.querySelector(".dna-quick-actions");
+    EXTRA.forEach(function(x){
+      var r=document.createElement("div"); r.className="dna-row";
+      r.innerHTML='<span>'+x[1]+'</span><span class="dna-val" id="'+x[0]+'"></span>';
+      q.insertAdjacentElement("beforebegin",r);
+    });
+    Object.keys(STEP_OF).forEach(function(id){
+      var v=document.getElementById(id); if(!v) return;
+      var row=v.parentElement; row.style.cursor="pointer";
+      row.addEventListener("click",function(){goStep(STEP_OF[id])});
+    });
+    var cp=box.querySelector('button[onclick="quickCopyStylePrompt()"]');
+    if(cp) cp.title="複製可直接貼入 Suno 的英文 Style 標籤";
+  }
+  window.updateSummaryBox=function(){
+    try{_u()}catch(e){}
+    build();
+    var g=function(id){return document.getElementById(id)};
+    var lyric=isLyricMode();
+    var t=g("sum-title"); if(t&&t.parentElement.firstElementChild) t.parentElement.firstElementChild.textContent=lyric?"目標新歌名":"目標曲名";
+    var v=g("sum-vocal"); if(v&&!lyric) v.textContent="主奏："+String(state.leadInstrument||state.instruments[0]||"未設定").split(/[（(＆&]/)[0].trim();
+    if(v&&lyric) v.parentElement.firstElementChild.textContent="人聲 / 首選樂器";
+    if(v&&!lyric) v.parentElement.firstElementChild.textContent="核心主奏";
+    var set=function(id,txt){var e=g(id); if(e) e.textContent=txt};
+    set("sum-mood",state.moods.length?state.moods.join("、"):"尚未選擇");
+    set("sum-kw",state.selectedKeywords.length?"已選 "+state.selectedKeywords.length+" 個":"尚未勾選");
+    set("sum-form",state.formStructure.length+" 段");
+    set("sum-progress",document.querySelectorAll(".step-nav-btn.visited").length+"/5 已檢視");
+    Object.keys(STEP_OF).concat(["sum-progress"]).forEach(function(id){
+      var e=g(id); if(!e) return;
+      e.title=e.textContent+(STEP_OF[id]?"（點擊跳至步驟 "+STEP_OF[id]+" 修改）":"");
+    });
+  };
+  var _g=window.goStep;
+  window.goStep=function(n){_g(n); window.updateSummaryBox()};
+  window.updateSummaryBox();
+})();
+</script>
+<style>
+  /* 色彩導引：顏色 = 動作类型 */
+  .cg-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid #000000;display:inline-block;flex-shrink:0}
+  body button[data-role]{border:2px solid #000000;font-weight:700;cursor:pointer}
+  body button[data-role]:hover{filter:brightness(1.15)}
+  body button[data-role="go"]{background:var(--miro-red);color:#FFFFCC;padding:11px 20px;font-size:14.5px;box-shadow:var(--shadow-miro-sm)}
+  body button[data-role="ai"]{background:var(--miro-blue);color:#FFFFCC}
+  body button[data-role="out"]{background:var(--miro-green);color:#000000}
+  body.sand-miro button[data-role="out"]{color:#FFFFCC}
+  body button[data-role="edit"]{background:var(--miro-orange);color:#000000}
+  body button[data-role="nav"]{background:var(--bg-card);color:var(--text-primary);border:1.5px solid var(--border-strong);font-weight:600}
+  body button[data-role]:disabled{opacity:.4;filter:none;cursor:not-allowed}
+  .progress-fill{background:var(--step-color)!important}
+  .panel-header{border-left:8px solid var(--step-color);padding-left:14px}
+  .panel-footer{border-top-color:var(--step-color)}
+  #flowBar{border-color:var(--step-color)}
+  .main-panel input:focus,.main-panel textarea:focus,.main-panel select:focus{outline:3px solid var(--step-color);outline-offset:1px}
+  .step-nav-btn.next-hint:not(.active){outline:2px dashed var(--step-color);outline-offset:2px}
+  .step-nav-btn:not(.visited):not(.active) .step-badge{border-style:dashed}
+</style>
+<script>
+(function colorGuide(){
+  var RULES=[["out",/複製|下載|試聽|播放/],["nav",/JSON|指南|上一步|恢復|關閉|取消|選單|收合|展開/],["ai",/翻譯|Gemini|AI|解析|分析|擷取|轉歌詞/],["edit",/改|編輯|重設|重置|新增|移除|刪除|清除|新作品|還原|匯入|上移|下移/],["go",/下一步|生成|產生|靈感|隨機|直達|套用|開始/]];
+  function classify(){
+    document.querySelectorAll("button.btn-primary,button.btn-secondary,button.btn-accent-outline,button.btn-miro-blue,button.btn-miro-green,#fbNext,#fbPrev,#fbCopy").forEach(function(b){
+      var t=b.textContent, r="nav";
+      if(b.dataset.fixedRole){b.dataset.role=b.dataset.fixedRole;return;}
+      var action=b.getAttribute("onclick")||"";
+      if(/^(copyText|quickCopyStylePrompt|downloadJsonFile|toggleAudioPreview|toggleUploadedFilePlayback)/.test(action)){b.dataset.role="out";return;}
+      if(/^(applyJsonFromEditor|loadGenrePreset|resetFormStructureToPreset)/.test(action)){b.dataset.role="edit";return;}
+      for(var i=0;i<RULES.length;i++){ if(RULES[i][1].test(t)){r=RULES[i][0];break} }
+      if(b.dataset.role!==r) b.dataset.role=r;
+    });
+  }
+  function hint(){
+    document.querySelectorAll(".step-nav-btn").forEach(function(b){b.classList.toggle("next-hint",Number(b.dataset.step)===state.step+1)});
+  }
+  var raf=0;
+  new MutationObserver(function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(classify)}).observe(document.body,{childList:true,subtree:true});
+  var _g=window.goStep;
+  window.goStep=function(n){_g(n);hint();classify()};
+  hint(); classify();
+})();
+</script>
+<style>
+#v34-entry{background:var(--bg-panel);border:2px solid var(--border-subtle);padding:12px;border-radius:12px;margin-bottom:12px}#v34-entry{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}#v34-entry strong{flex-shrink:0;white-space:nowrap;margin-right:6px}#v34-entry button{margin:0;flex-shrink:0;white-space:nowrap}#v34-status{font-size:12px;color:var(--text-secondary)}.v34-recap{margin-bottom:12px;border:1px solid var(--border-subtle);border-radius:10px;padding:8px}.v34-recap summary{cursor:pointer;font-weight:700}.v34-recap[open] summary{margin-bottom:8px} @media(max-width:640px){#mobileBottomBar{flex-wrap:wrap}body{padding-bottom:140px}.v34-recap{font-size:13px}#v34-entry button{font-size:13px}}
+</style>
+<script>
+(function(){
+ const KEY='music_ws_v34_autosave', PROJECTS='music_ws_v34_projects';
+ const clone=x=>JSON.parse(JSON.stringify(x)); const modes=['lyric_basic','lyric_adv','inst_basic','inst_adv'];
+ let history=[clone(state)], cursor=0, timer, restoring=false;
+ const status=document.createElement('span');status.id='v34-status';status.textContent='自動儲存已啟用';
+ const tools=document.getElementById('utilityActions');
+ function btn(label,fn,parent=tools,role='nav'){let b=document.createElement('button');b.type='button';b.className='btn-secondary';b.dataset.fixedRole=role;b.textContent=label;b.onclick=fn;parent.appendChild(b);return b;}
+ function record(){if(restoring||window.v34Resetting)return;let snap=clone(state);if(JSON.stringify(snap)!==JSON.stringify(history[cursor])){history.splice(cursor+1);history.push(snap);if(history.length>51)history.shift();cursor=history.length-1;}try{localStorage.setItem(KEY,JSON.stringify({state,step:state.step,visited:Object.fromEntries([...document.querySelectorAll(".step-nav-btn.visited")].map(b=>[b.dataset.step,true])),t:Date.now()}));status.textContent='已儲存 '+new Date().toLocaleTimeString();}catch(e){status.textContent='儲存失敗：請匯出 JSON';} undo.disabled=cursor===0;redo.disabled=cursor===history.length-1;}
+ function queue(){if(window.v34Resetting)return;clearTimeout(timer);timer=setTimeout(record,350)}
+ function restore(s){restoring=true;Object.keys(state).forEach(k=>delete state[k]);Object.assign(state,clone(s));setMode(state.mode);goStep(state.step);restoring=false;try{localStorage.setItem(KEY,JSON.stringify({state,step:state.step,visited:Object.fromEntries([...document.querySelectorAll(".step-nav-btn.visited")].map(b=>[b.dataset.step,true])),t:Date.now()}))}catch(e){} status.textContent='已還原作品設定';undo.disabled=cursor===0;redo.disabled=cursor===history.length-1;}
+ const undo=btn('↶ 復原',()=>{record();if(cursor>0)restore(history[--cursor])});const redo=btn('↷ 重做',()=>{if(cursor<history.length-1)restore(history[++cursor])});undo.disabled=redo.disabled=true;
+ tools.appendChild(status);
+ function projects(){try{return JSON.parse(localStorage.getItem(PROJECTS)||'[]')}catch(e){return []}}
+ btn('儲存作品',()=>{record();let a=projects();a.unshift({title:state.songTitle||'未命名',date:new Date().toLocaleString(),state:clone(state)});try{localStorage.setItem(PROJECTS,JSON.stringify(a.slice(0,30)));showToast('作品已儲存')}catch(e){showToast('儲存失敗，請下載 JSON')}},tools,'out');
+ btn('我的作品',()=>{let a=projects();if(!a.length){showToast('尚無已儲存作品');return;}let d=document.createElement('dialog');d.style.cssText='max-width:90vw;max-height:80vh;padding:20px;background:var(--bg-panel);color:var(--text-primary);border:2px solid var(--border-subtle);border-radius:12px';let h=document.createElement('h3');h.textContent='我的作品';d.append(h);a.forEach((p,i)=>{let r=document.createElement('div');r.style.margin='10px 0';btn(p.title+' · '+p.date,()=>{if(confirm('載入此作品？目前作品可先儲存。')){record();restore(p.state);record();d.close();}},r);btn('刪除',()=>{if(confirm('刪除此已儲存作品？')){a.splice(i,1);localStorage.setItem(PROJECTS,JSON.stringify(a));d.close()}},r,'edit');d.append(r)});btn('關閉',()=>d.close(),d);document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal()});
+ let entry=document.createElement('div');entry.id='v34-entry';let title=document.createElement('strong');title.textContent='你今天想創作什麼音樂？';entry.append(title);
+ let select=document.createElement('select');select.innerHTML='<option value="basic">快速創作（初階）</option><option value="adv">專業創作（高階）</option>';entry.append(select);
+ function start(kind){record();state.creationPurpose=kind;let mode=(kind==='inst'?'inst':'lyric')+'_'+(kind==='audio'||kind==='pro'?'adv':select.value);setMode(mode);goStep(kind==='lyrics'?4:1);if(kind==='lyrics'){let t=document.querySelector('#panelContent textarea');if(t)t.focus();showToast('請貼上既有歌詞，再按鎖定保護');}if(kind==='article'){let t=[...document.querySelectorAll('#panelContent h4,#panelContent .section-label')].find(e=>/文章/.test(e.textContent));if(t)t.scrollIntoView({block:'center'});}queue()}
+ [['從零創作','new'],['已有歌詞','lyrics'],['參考音檔','audio'],['文章／文件／網址','article'],['純音樂','inst'],['專業設定','pro']].forEach(([l,k])=>btn(l,()=>start(k),entry,'go'));
+ document.getElementById('modeTabs').before(entry);
+ // validate imports against known state types, preserve old schemas and apply atomically
+ function validateSnapshot(x){if(!x||typeof x!=='object'||Array.isArray(x))throw Error('作品資料必須是物件');let out=clone(initialStateV34);for(let [k,v] of Object.entries(x)){if(!Object.prototype.hasOwnProperty.call(out,k)&&!['lyricsLocked','lyricsManuallyEdited','finalStyle','finalLyrics','analysisOrigin','creationPurpose'].includes(k))continue;let ref=out[k];if(Array.isArray(ref)){if(!Array.isArray(v)||v.some(y=>typeof y!=='string'))throw Error(k+' 必須為文字陣列');}else if(ref!==undefined&&typeof ref!==typeof v)throw Error(k+' 型別錯誤');if(typeof v==='number'&&!Number.isFinite(v))throw Error(k+' 數值錯誤');if(['bpm'].includes(k)&&(v<20||v>300))throw Error('BPM 超出 20–300');if(['chestRatio','reverbLevel'].includes(k)&&(v<0||v>100))throw Error(k+' 超出 0–100');if(['finalStyle','finalLyrics','analysisOrigin','creationPurpose'].includes(k)&&typeof v!=='string')throw Error(k+' 必須為文字');if(['lyricsLocked','lyricsManuallyEdited'].includes(k)&&typeof v!=='boolean')throw Error(k+' 必須為布林值');if(k==='sunoStyleOpts'){if(!v||Array.isArray(v)||Object.values(v).some(y=>typeof y!=='boolean'))throw Error('Style 選項格式錯誤');v=Object.assign({},ref,v);}out[k]=v;}if(!modes.includes(out.mode)||!GENRE_SYSTEMS[out.systemId]||!Number.isInteger(out.step)||out.step<1||out.step>5)throw Error('模式、曲風或步驟不合法');return out;}
+ const oldImport=window.applyJsonFromEditor;
+ window.applyJsonFromEditor=function(){let before=clone(state);try{let x=JSON.parse(document.getElementById('jsonEditorArea').value);if(!x||typeof x!=='object'||Array.isArray(x))throw Error('JSON 必須為物件');let groups=['musicTheory','orchestrationAndVocals','structureAndLyrics','genreSystem'];for(let k of groups)if(x[k]!=null&&(typeof x[k]!=='object'||Array.isArray(x[k])))throw Error(k+' 格式錯誤');if(x.workspaceV34){let v=validateSnapshot(x.workspaceV34);if(!confirm('匯入完整作品：'+v.songTitle+'？目前設定將被取代，可復原。'))return;record();restore(v);closeJsonModal();record();}else{for(let k of groups){if(!x[k])continue;for(let [f,v] of Object.entries(x[k])){if(v===null)continue;if(['harmonyFeatures','moods','instruments','keywords','formStructure'].includes(f)){if(!Array.isArray(v)||v.some(y=>typeof y!=='string'))throw Error(f+' 必須為文字陣列');}else if(['bpm','chestResonancePercent','reverbDepthPercent'].includes(f)){if(typeof v!=='number'||!Number.isFinite(v)||v<(f==='bpm'?20:0)||v>(f==='bpm'?300:100))throw Error(f+' 數值不合法');}else if(f==='isInstrumental'){if(typeof v!=='boolean')throw Error(f+' 型別錯誤');}else if(typeof v!=='string')throw Error(f+' 必須為文字');}}for(let k of ['songTitle','suggestedNewTitle','sourceReference','sourceSongDescription','eraAndAesthetics'])if(x[k]!=null&&typeof x[k]!=='string')throw Error(k+' 必須為文字');if(x.mode&&!modes.includes(x.mode))throw Error('模式不合法');if(x.genreSystem?.id&&!GENRE_SYSTEMS[x.genreSystem.id])throw Error('曲風不合法');if(!confirm('套用 JSON 中提供的欄位：'+Object.keys(x).join('、')+'？未提供的欄位保留。'))return;record();oldImport();let v=validateSnapshot(state);restore(v);record();}showToast('JSON 已套用，可使用復原');}catch(e){restore(before);alert('匯入失敗，原作品已保留：'+e.message)}};
+ let originalRender=window.renderPanel;window.renderPanel=function(){originalRender();let panel=document.getElementById('panelContent');if(!panel)return;
+ if(state.step>1){let h=panel.querySelector('.panel-header');let candidate=h?.nextElementSibling; if(candidate&&!candidate.matches('details')&&/摘要|回顧|步驟.*設定|已選|構想與曲風/.test(candidate.textContent.slice(0,180))&&!candidate.querySelector('textarea')){let d=document.createElement('details');d.className='v34-recap';let sm=document.createElement('summary');sm.textContent='展開前面步驟摘要';candidate.before(d);d.append(sm,candidate);}}
+ let bar=document.createElement('div');bar.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center';let h=panel.querySelector('.panel-header');if(h)h.after(bar);
+ if(state.step===1||state.step===4||state.step===5){if(isLyricMode()){btn(state.lyricsLocked?'🔒 歌詞已鎖定（點擊解鎖）':'鎖定既有歌詞',()=>{state.lyricsLocked=!state.lyricsLocked;state.lyricsManuallyEdited=true;renderPanel();queue()},bar,'edit');if(state.lyricsLocked){panel.querySelectorAll('textarea[oninput*="state.generatedLyrics"],#sunoCleanLyricsBox').forEach(t=>{t.readOnly=true;t.contentEditable='false'});}}}
+ if(state.step===1){let x=document.createElement('small');x.textContent=state.analysisOrigin||'資料來源：手動設定／預設範本。音檔長度與取樣率為量測；BPM 為估算。';bar.append(x);}
+ if(state.step===5){btn('恢復自動生成輸出',()=>{if(confirm('清除手動 Style／結構覆寫？歌名及已儲存歌詞仍保留。')){delete state.finalStyle;delete state.finalLyrics;renderPanel();queue()}},bar,'edit');let x=document.createElement('small');x.textContent='手動輸出會保存；修改音樂參數後，可按恢復自動生成以同步新設定。';bar.append(x);}
+ if(!bar.children.length)bar.remove();queue();};
+ document.addEventListener('input',queue);document.addEventListener('change',queue);document.addEventListener('click',queue);document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.target.closest('input,textarea,[contenteditable=true]')){if(e.key.toLowerCase()==='z'){e.preventDefault();(e.shiftKey?redo:undo).click()}else if(e.key.toLowerCase()==='y'){e.preventDefault();redo.click()}}});
+ const mobile=document.getElementById('mobileBottomBar');if(mobile){btn('複製 Style',()=>quickCopyStylePrompt(),mobile,'out');btn('↶',()=>undo.click(),mobile);btn('↷',()=>redo.click(),mobile);}
+ renderPanel();
+})();
+</script>
 </body>
 </html>
