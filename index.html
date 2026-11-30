@@ -7365,15 +7365,11 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
   new MutationObserver(function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(classify)}).observe(document.body,{childList:true,subtree:true});
   var _g=window.goStep;
   window.goStep=function(n){_g(n);hint();classify()};
-  var L=[["--miro-red","紅＝前進／生成"],["--miro-blue","藍＝AI／翻譯／解析"],["--miro-yellow","黃＝已選取"],["--miro-orange","橘＝修改／新增／移除"],["--miro-green","綠＝複製／下載／試聽"],["--border-strong","灰＝導覽／說明"]];
-  var bar=document.createElement("div"); bar.className="miro-legend-bar";
-  bar.innerHTML='<span class="legend-title">🎨 色彩導引（顏色＝動作）</span><span class="legend-items">'+L.map(function(x){return '<span class="legend-chip"><i class="cg-dot" style="background:var('+x[0]+')"></i>'+x[1]+'</span>'}).join("")+'</span>';
-  var mt=document.getElementById("modeTabs"); if(mt) mt.insertAdjacentElement("beforebegin",bar);
   hint(); classify();
 })();
 </script>
 <style>
-#v34-entry{background:var(--bg-panel);border:2px solid var(--border-subtle);padding:12px;border-radius:12px;margin-bottom:12px}#v34-entry button{margin:3px}#v34-status{font-size:12px;color:var(--text-secondary)}.v34-recap{margin-bottom:12px;border:1px solid var(--border-subtle);border-radius:10px;padding:8px}.v34-recap summary{cursor:pointer;font-weight:700}.v34-recap[open] summary{margin-bottom:8px} @media(max-width:640px){#mobileBottomBar{flex-wrap:wrap}body{padding-bottom:140px}.v34-recap{font-size:13px}#v34-entry button{font-size:13px}}
+#v34-entry{background:var(--bg-panel);border:2px solid var(--border-subtle);padding:12px;border-radius:12px;margin-bottom:12px}#v34-entry{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}#v34-entry strong{flex-shrink:0;white-space:nowrap;margin-right:6px}#v34-entry button{margin:0;flex-shrink:0;white-space:nowrap}#v34-status{font-size:12px;color:var(--text-secondary)}.v34-recap{margin-bottom:12px;border:1px solid var(--border-subtle);border-radius:10px;padding:8px}.v34-recap summary{cursor:pointer;font-weight:700}.v34-recap[open] summary{margin-bottom:8px} @media(max-width:640px){#mobileBottomBar{flex-wrap:wrap}body{padding-bottom:140px}.v34-recap{font-size:13px}#v34-entry button{font-size:13px}}
 </style>
 <script>
 (function(){
@@ -7391,7 +7387,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
  function projects(){try{return JSON.parse(localStorage.getItem(PROJECTS)||'[]')}catch(e){return []}}
  btn('儲存作品',()=>{record();let a=projects();a.unshift({title:state.songTitle||'未命名',date:new Date().toLocaleString(),state:clone(state)});try{localStorage.setItem(PROJECTS,JSON.stringify(a.slice(0,30)));showToast('作品已儲存')}catch(e){showToast('儲存失敗，請下載 JSON')}},tools,'out');
  btn('我的作品',()=>{let a=projects();if(!a.length){showToast('尚無已儲存作品');return;}let d=document.createElement('dialog');d.style.cssText='max-width:90vw;max-height:80vh;padding:20px;background:var(--bg-panel);color:var(--text-primary);border:2px solid var(--border-subtle);border-radius:12px';let h=document.createElement('h3');h.textContent='我的作品';d.append(h);a.forEach((p,i)=>{let r=document.createElement('div');r.style.margin='10px 0';btn(p.title+' · '+p.date,()=>{if(confirm('載入此作品？目前作品可先儲存。')){record();restore(p.state);record();d.close();}},r);btn('刪除',()=>{if(confirm('刪除此已儲存作品？')){a.splice(i,1);localStorage.setItem(PROJECTS,JSON.stringify(a));d.close()}},r,'edit');d.append(r)});btn('關閉',()=>d.close(),d);document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal()});
- let entry=document.createElement('div');entry.id='v34-entry';let title=document.createElement('strong');title.textContent='你今天想創作什麼音樂？';entry.append(title,document.createElement('br'));
+ let entry=document.createElement('div');entry.id='v34-entry';let title=document.createElement('strong');title.textContent='你今天想創作什麼音樂？';entry.append(title);
  let select=document.createElement('select');select.innerHTML='<option value="basic">快速創作（初階）</option><option value="adv">專業創作（高階）</option>';entry.append(select);
  function start(kind){record();state.creationPurpose=kind;let mode=(kind==='inst'?'inst':'lyric')+'_'+(kind==='audio'||kind==='pro'?'adv':select.value);setMode(mode);goStep(kind==='lyrics'?4:1);if(kind==='lyrics'){let t=document.querySelector('#panelContent textarea');if(t)t.focus();showToast('請貼上既有歌詞，再按鎖定保護');}if(kind==='article'){let t=[...document.querySelectorAll('#panelContent h4,#panelContent .section-label')].find(e=>/文章/.test(e.textContent));if(t)t.scrollIntoView({block:'center'});}queue()}
  [['從零創作','new'],['已有歌詞','lyrics'],['參考音檔','audio'],['文章／文件／網址','article'],['純音樂','inst'],['專業設定','pro']].forEach(([l,k])=>btn(l,()=>start(k),entry,'go'));
