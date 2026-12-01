@@ -3057,7 +3057,7 @@
           <p style="font-size:13.5px; margin-bottom:12px;">建議使用 Safari 或 Chrome 開啟已部署的網頁，以直立方向操作。窄螢幕（640px 以下）採用單欄工作區、橫向模式列及底部固定導覽。</p>
           <ol class="guide-step-list">
             <li><strong>開啟選單與工具</strong><br>點擊頂部「☰ 選單」展開主題切換、使用指南 / 指令庫、JSON 匯入匯出、復原、重做、儲存作品及我的作品。點擊「✕ 收合」隱藏工具列。</li>
-            <li><strong>選擇創作入口</strong><br>在「你今天想創作什麼音樂？」標題下方，先選快速創作（初階）或專業創作（高階），再從兩欄三列的按鈕點選從零創作、已有歌詞、參考音檔、文章／文件／網址、純音樂或專業設定，不必左右滑動。已有歌詞會跳至步驟 4；參考音檔與專業設定會進入高階模式。下方四大模式列也可左右滑動切換。</li>
+            <li><strong>選擇創作入口</strong><br>在「你今天想創作什麼音樂？」標題下方，點選下拉選單，選項會直接在欄位下方展開（不會從螢幕底部彈出），先選快速創作（初階）或專業創作（高階），再從兩欄三列的按鈕點選從零創作、已有歌詞、參考音檔、文章／文件／網址、純音樂或專業設定，不必左右滑動。已有歌詞會跳至步驟 4；參考音檔與專業設定會進入高階模式。下方四大模式列也可左右滑動切換。</li>
             <li><strong>使用底部固定導覽</strong><br>點「← 上步」或「下步 →」依序操作，也可直接點數字跳轉。底部按鈕可能依螢幕寬度換行。<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center;" aria-label="底部導覽示意"><span>← 上步</span><span style="padding:4px 8px;border-radius:8px;background:#CC3333;color:#FFFFCC;">1</span><span style="padding:4px 8px;border-radius:8px;background:#3366CC;color:#FFFFCC;">2</span><span style="padding:4px 8px;border-radius:8px;background:#FFCC33;color:#000000;">3</span><span style="padding:4px 8px;border-radius:8px;background:#FF6633;color:#000000;">4</span><span style="padding:4px 8px;border-radius:8px;background:#339966;color:#000000;">5</span><span>下步 →</span><span>複製 Style　↶　↷</span></div><small>示意圖：1 構想與曲風、2 情緒與和聲、3 人聲樂器與音場、4 歌詞與曲式、5 輸出與 JSON。↶ 為復原，↷ 為重做。</small></li>
             <li><strong>選擇參數與輸入文字</strong><br>點擊白底黑字的下拉欄位，若出現底部選項面板，可上下滑動尋找選項，點選後套用；也可點「✕ 關閉」。點擊情緒或樂器標籤增減選項，拖動滑桿調整數值。輸入完成後先關閉手機鍵盤，再使用底部導覽。</li>
             <li><strong>展開摘要與進階區塊</strong><br>點「展開前面步驟摘要」查看先前設定；點「即時音樂元素快照」標題展開或收合 DNA 摘要。文章轉歌詞、部分高階混音等區塊亦可點標題展開。若指令預覽有「⤢ 展開全文檢視」，點擊可閱讀全文，再點「⤡ 收合預覽高度」縮回。</li>
@@ -7088,7 +7088,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
       });
 
       // D. Bind pure Black-on-White Mobile Dropdown Sheet to every <select> in the app
-      document.querySelectorAll("select").forEach(sel => {
+      document.querySelectorAll("select:not([data-inline-dropdown])").forEach(sel => {
         let trigger = sel.nextElementSibling;
         if (!trigger || !trigger.classList.contains("mobile-select-trigger")) {
           trigger = document.createElement("button");
@@ -7387,6 +7387,21 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
 <style>
 #v34-entry{background:var(--bg-panel);border:2px solid var(--border-subtle);padding:12px;border-radius:12px;margin-bottom:12px}#v34-entry{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}#v34-entry strong{flex-shrink:0;white-space:nowrap;margin-right:6px}#v34-entry button{margin:0;flex-shrink:0;white-space:nowrap}#v34-status{font-size:12px;color:var(--text-secondary)}.v34-recap{margin-bottom:12px;border:1px solid var(--border-subtle);border-radius:10px;padding:8px}.v34-recap summary{cursor:pointer;font-weight:700}.v34-recap[open] summary{margin-bottom:8px} @media(max-width:640px){#mobileBottomBar{flex-wrap:wrap}body{padding-bottom:140px}.v34-recap{font-size:13px}#v34-entry button{font-size:13px}}
 
+
+/* Creation-method dropdown: anchored below its trigger, never a bottom sheet. */
+.v34-entry-picker{position:relative;flex:0 0 auto;min-width:0;}
+.v34-entry-picker select{margin:0;width:100%;}
+.v34-inline-options{display:none;}
+@media(max-width:1024px){
+ #v34-entry{overflow:visible;}
+ #v34-entry .v34-entry-picker select{display:none!important;}
+ #v34-entry .v34-inline-trigger{width:100%;min-height:44px;margin:0;white-space:normal;}
+ #v34-entry .v34-inline-options:not([hidden]){display:block;position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:100;min-width:100%;background:#FFFFFF;border:1px solid #333333;border-radius:8px;box-shadow:0 4px 12px #00000055;overflow:hidden;}
+ #v34-entry .v34-inline-options button{display:block;width:100%;min-height:44px;padding:10px 12px;text-align:left;white-space:normal;background:#FFFFFF;color:#000000;border:0;border-bottom:1px solid #CCCCCC;font-size:16px;cursor:pointer;}
+ #v34-entry .v34-inline-options button[aria-pressed="true"]{font-weight:800;background:#FFFFCC;}
+}
+@media(max-width:640px){#v34-entry > .v34-entry-picker{grid-column:1/-1;width:100%;}}
+
 /* Compact creation entry: no horizontal scrolling on phones. */
 @media (max-width: 640px) {
   #v34-entry { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:10px; overflow:visible; align-items:stretch; min-width:0; }
@@ -7412,7 +7427,14 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
  btn('儲存作品',()=>{record();let a=projects();a.unshift({title:state.songTitle||'未命名',date:new Date().toLocaleString(),state:clone(state)});try{localStorage.setItem(PROJECTS,JSON.stringify(a.slice(0,30)));showToast('作品已儲存')}catch(e){showToast('儲存失敗，請下載 JSON')}},tools,'out');
  btn('我的作品',()=>{let a=projects();if(!a.length){showToast('尚無已儲存作品');return;}let d=document.createElement('dialog');d.style.cssText='max-width:90vw;max-height:80vh;padding:20px;background:var(--bg-panel);color:var(--text-primary);border:2px solid var(--border-subtle);border-radius:12px';let h=document.createElement('h3');h.textContent='我的作品';d.append(h);a.forEach((p,i)=>{let r=document.createElement('div');r.style.margin='10px 0';btn(p.title+' · '+p.date,()=>{if(confirm('載入此作品？目前作品可先儲存。')){record();restore(p.state);record();d.close();}},r);btn('刪除',()=>{if(confirm('刪除此已儲存作品？')){a.splice(i,1);localStorage.setItem(PROJECTS,JSON.stringify(a));d.close()}},r,'edit');d.append(r)});btn('關閉',()=>d.close(),d);document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal()});
  let entry=document.createElement('div');entry.id='v34-entry';let title=document.createElement('strong');title.textContent='你今天想創作什麼音樂？';entry.append(title);
- let select=document.createElement('select');select.innerHTML='<option value="basic">快速創作（初階）</option><option value="adv">專業創作（高階）</option>';entry.append(select);
+ let select=document.createElement('select');select.innerHTML='<option value="basic">快速創作（初階）</option><option value="adv">專業創作（高階）</option>';select.dataset.inlineDropdown='true';select.setAttribute('aria-label','創作方式');
+ let picker=document.createElement('div');picker.className='v34-entry-picker';picker.append(select);entry.append(picker);
+ let trigger=document.createElement('button');trigger.type='button';trigger.className='v34-inline-trigger mobile-select-trigger';trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','v34-inline-options');picker.append(trigger);
+ let options=document.createElement('div');options.id='v34-inline-options';options.className='v34-inline-options';options.hidden=true;picker.append(options);
+ function closeEntryPicker(){options.hidden=true;trigger.setAttribute('aria-expanded','false');}
+ function syncEntryPicker(){trigger.textContent=select.options[select.selectedIndex].textContent;[...options.children].forEach(b=>{let selected=b.dataset.value===select.value;b.setAttribute('aria-pressed',String(selected));b.textContent=(selected?'✓ ':'')+select.querySelector('option[value="'+b.dataset.value+'"]').textContent;});}
+ [...select.options].forEach(opt=>{let b=document.createElement('button');b.type='button';b.dataset.value=opt.value;b.onclick=()=>{select.value=opt.value;select.dispatchEvent(new Event('change',{bubbles:true}));closeEntryPicker();trigger.focus();};options.append(b);});
+ trigger.onclick=()=>{if(options.hidden){syncEntryPicker();options.hidden=false;trigger.setAttribute('aria-expanded','true');}else closeEntryPicker();};select.addEventListener('change',syncEntryPicker);document.addEventListener('click',e=>{if(!picker.contains(e.target))closeEntryPicker();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!options.hidden){closeEntryPicker();trigger.focus();}});window.addEventListener('resize',closeEntryPicker);syncEntryPicker();
  function start(kind){record();state.creationPurpose=kind;let mode=(kind==='inst'?'inst':'lyric')+'_'+(kind==='audio'||kind==='pro'?'adv':select.value);setMode(mode);goStep(kind==='lyrics'?4:1);if(kind==='lyrics'){let t=document.querySelector('#panelContent textarea');if(t)t.focus();showToast('請貼上既有歌詞，再按鎖定保護');}if(kind==='article'){let t=[...document.querySelectorAll('#panelContent h4,#panelContent .section-label')].find(e=>/文章/.test(e.textContent));if(t)t.scrollIntoView({block:'center'});}queue()}
  [['從零創作','new'],['已有歌詞','lyrics'],['參考音檔','audio'],['文章／文件／網址','article'],['純音樂','inst'],['專業設定','pro']].forEach(([l,k])=>btn(l,()=>start(k),entry,'go'));
  document.getElementById('modeTabs').before(entry);
